@@ -37,7 +37,7 @@ async function errorMw(ctx, next) {
 
 async function dbMw(ctx, next) {
   ctx.db = getDb();
-  ctx.set('X-Group', 'ББМО-01-23');
+  ctx.set('X-Group', 'BBMO-01-23');
   ctx.set('X-Content-Type-Options', 'nosniff');
   ctx.set('X-Frame-Options', 'DENY');
   await next();
@@ -77,3 +77,4 @@ function validate(schema, src = 'body') {
 }
 
 module.exports = { errorMw, dbMw, loggerMw, rateLimitMw, validate, userSchema, querySchema };
+
